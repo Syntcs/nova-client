@@ -237,6 +237,7 @@ footer p+p{margin-top:6px}
       <h3>Keys</h3>
       <dl id="keys"></dl>
       <p>They work right away, so <kbd>X</kbd> and <kbd>G</kbd> can switch on X-Ray and Fly by accident. Change or clear them in Minecraft under Options, Controls, Key Binds.</p>
+      <p>Other modules have no key at first. You can set one in the settings of the module.</p>
     </aside>
   </div>
 </section>
@@ -301,7 +302,7 @@ const TABS = {
     ["Sound ESP", "Rings that show where sounds come from.", 1],
     ["Waypoints", "Marked places with beam and distance, converted for the Nether."],
     ["Tooltips", "Shulker contents, map preview, food values and durability."],
-    ["Skybox", "Aurora, Galaxy, Nebula, Full Moon, Sunset, Pastel Clouds or your own picture."],
+    ["Skybox", "16 skies with moving parts, or your own picture. Overworld, Nether and End can each have a different one."],
     ["Block Outline", "Color, filling, glide, pulse and rainbow for the selected block."],
     ["Highlighter", "Makes chosen items stand out in inventories."]]],
   Combat: ["Every module in this tab is a cheat on most multiplayer servers.", [
@@ -319,10 +320,11 @@ const TABS = {
     ["Chest Stealer", "Empties chests, or fills them from your inventory.", 1],
     ["Sorter", "Sorts inventories and throws out junk.", 1],
     ["Safe Walk", "Keeps you from walking off edges.", 1],
+    ["Tower", "Builds a pillar under your feet, in three speeds.", 1],
     ["Air Place", "Places blocks in mid-air.", 1],
     ["Portal GUI", "Keeps windows open while you stand in a portal."],
     ["Auto Clicker", "Left and right button, up to 40 clicks per second.", 1],
-    ["Auto Walk", "Keeps walking and can stop at cliffs and lava.", 1],
+    ["Auto Walk", "Keeps walking, also while you look around in Freecam, and can stop at cliffs and lava.", 1],
     ["Shift Drag", "Hold Shift and drag to move many items at once."],
     ["Ghost Hand", "Opens containers and hits targets through blocks.", 1],
     ["Anti AFK", "Moves now and then while you are away.", 1],
@@ -339,7 +341,7 @@ const TABS = {
     ["Trails", "Lines or particles behind you, other players or mobs."],
     ["Screenshots", "Open, copy or upload a screenshot straight from the chat."],
     ["Portal Finder", "Works out where to build the matching Nether portal."],
-    ["Stash Finder", "Reports stashes and bases in loaded chunks, with a small camera.", 1],
+    ["Stash Finder", "Reports stashes and bases in loaded chunks, with a small camera. Check them off from afar with a middle click.", 1],
     ["Loading Screen", "The night landscape with the Nova star."],
     ["Menu Style", "Buttons, inventories and chests in the colors of Nova."],
     ["No Advancements", "Hides pop-ups and chat messages of advancements."],
@@ -415,6 +417,10 @@ const PICS = [
   ["nebula", "The Nebula skybox above a village"],
   ["hud", "Radar, effects, target info, durability and the hit range"],
   ["esp", "ESP on villagers, a zombie, a test figure and chests"],
+  ["lanterns", "The Lantern Festival skybox"],
+  ["hole", "The Black Hole skybox"],
+  ["city", "The Neon City skybox"],
+  ["planet", "The Ringed Planet skybox"],
   ["sunset", "The Sunset skybox"],
   ["title", "The title screen in the style of Nova"]
 ];
