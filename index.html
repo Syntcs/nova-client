@@ -248,7 +248,7 @@ footer p+p{margin-top:6px}
     <details><summary>Can I get banned for using this?</summary><p>Yes, on servers that forbid such mods. There is no bypass and no promise that anything goes unnoticed. In your own world you can use everything.</p></details>
     <details><summary>Do other players see my cosmetics or emotes?</summary><p>No. Cosmetics, capes, shields and emotes are only drawn on your own screen. The server knows nothing about them.</p></details>
     <details><summary>Does it work with other Minecraft versions?</summary><p>This download is for 26.3.</p></details>
-    <details><summary>Does the mod send anything over the internet?</summary><p>Only if you press Upload under a screenshot in the chat. That one picture then goes to litterbox.catbox.moe, where anyone with the link can see it until it expires, after 1 to 72 hours depending on your setting.</p></details>
+    <details><summary>Does the mod send anything over the internet?</summary><p>Only in two cases. If you press Upload under a screenshot in the chat, that one picture goes to litterbox.catbox.moe, where anyone with the link can see it until it expires, after 1 to 72 hours depending on your setting. If you choose the skin of another player in Hide Skin, the game asks Mojang for it by name.</p></details>
     <details><summary>Can I use my own pictures?</summary><p>Yes. Drop a picture onto the menu while the cape, shield or skybox page is open. PNG and JPG both work.</p></details>
     <details><summary>Where are my settings saved?</summary><p>In the folder <code>config/nova</code> inside your Minecraft folder. In the Configs tab you can save several setups under their own names and reset everything.</p></details>
     <details><summary>How do I remove it?</summary><p>Close the game and delete the jar from the <code>mods</code> folder. Delete <code>config/nova</code> too if you do not want to keep your settings.</p></details>
@@ -304,21 +304,26 @@ const TABS = {
     ["Tooltips", "Shulker contents, map preview, food values and durability."],
     ["Skybox", "16 skies with moving parts, or your own picture. Overworld, Nether and End can each have a different one."],
     ["Block Outline", "Color, filling, glide, pulse and rainbow for the selected block."],
-    ["Highlighter", "Makes chosen items stand out in inventories."]]],
+    ["Highlighter", "Makes chosen items stand out in inventories."],
+    ["Logout Spots", "Marks where a player left the server, with name, health and time.", 1],
+    ["Hide Name", "Shows another name instead of yours, only on your own screen."],
+    ["Hide Skin", "Shows another skin instead of yours, only on your own screen. Also from your own picture."]]],
   Combat: ["Every module in this tab is a cheat on most multiplayer servers.", [
     ["Aim Assist", "Pulls your aim to a target, with speed, angle and range.", 1],
     ["Reach", "Hits from further away, up to 6 blocks.", 1],
-    ["Crits", "Turns attacks into critical hits.", 1],
+    ["Crits", "Turns attacks into critical hits, also while you fly.", 1],
     ["Auto Hit", "Attacks what is under your crosshair.", 1],
     ["Hitbox", "Bigger hitboxes for players and chosen mobs.", 1],
     ["Bow Aimbot", "Aims bows, crossbows and tridents, and leads moving targets.", 1],
-    ["Auto Dodge", "Steps away from arrows, fireballs and potions.", 1]]],
+    ["Auto Dodge", "Steps away from arrows, fireballs and potions.", 1],
+    ["Anti Knockback", "Less knockback from hits, or none at all.", 1],
+    ["Rage", "Flies around a target and keeps hitting it: in circles, by teleporting, or in dives with a spear.", 1]]],
   Player: ["Helpers that take over work or movement.", [
     ["Auto Tool", "Picks the right tool or weapon.", 1],
     ["Auto Eat", "Eats below the hunger or health you set.", 1],
     ["Auto Fish", "Pulls the line in and casts it again.", 1],
     ["Chest Stealer", "Empties chests, or fills them from your inventory.", 1],
-    ["Sorter", "Sorts inventories and throws out junk.", 1],
+    ["Sorter", "Sorts inventories and throws out junk. With a trash can next to the sort button.", 1],
     ["Safe Walk", "Keeps you from walking off edges.", 1],
     ["Tower", "Builds a pillar under your feet, in three speeds.", 1],
     ["Air Place", "Places blocks in mid-air.", 1],
@@ -332,7 +337,10 @@ const TABS = {
     ["Boat Fly", "The same in a boat.", 1],
     ["Ride", "Steer animals without a saddle.", 1],
     ["Anti Cactus", "Stops you from touching cactus, berry bushes and wither roses.", 1],
-    ["Auto MLG", "Places water, a cobweb or slime just before you land.", 1]]],
+    ["Auto MLG", "Places water, a cobweb or slime just before you land.", 1],
+    ["Auto Armor", "Puts on the best armor you carry.", 1],
+    ["Multitask", "Keep mining or hitting while you eat or block.", 1],
+    ["Auto Totem", "Puts a new totem into your off hand, always or only in danger.", 1]]],
   Camera: ["Look around without moving.", [
     ["Freecam", "Fly the camera away from your body and ping places.", 1],
     ["Freelook", "Look around yourself while you keep walking straight.", 1],
@@ -345,8 +353,11 @@ const TABS = {
     ["Loading Screen", "The night landscape with the Nova star."],
     ["Menu Style", "Buttons, inventories and chests in the colors of Nova."],
     ["No Advancements", "Hides pop-ups and chat messages of advancements."],
-    ["Cosmetics", "Hats, wings, capes, auras, companions and more. Only you see them."],
-    ["Emotes", "Wave, Cheer, Clap, Point, Salute, Dab, Dance and Sit. Only you see them."]]],
+    ["Cosmetics", "Hats, wings, capes, auras, companions, totems and more. Only you see them."],
+    ["Emotes", "Wave, Cheer, Clap, Point, Salute, Dab, Dance and Sit. Only you see them."],
+    ["Chat Macros", "Sends a message or command with one key."],
+    ["Chat Spammer", "Sends your messages again and again. Many servers mute or ban for it.", 1],
+    ["Spawn Player", "A test player to try things on. Only you see it."]]],
   HUD: ["Panels on your screen. Most can be dragged to any place.", [
     ["Radar", "Players and mobs around you, as dots or heads.", 1],
     ["Item Log", "What you picked up and dropped."],
@@ -360,11 +371,13 @@ const TABS = {
     ["Effects", "Active potion effects and how long they last."],
     ["Target Info", "Health, armor and items of the one you look at.", 1],
     ["Block Info", "Name, tool and break progress of a block."],
-    ["Alerts", "Totems, deaths, bosses, low health, TNT and players nearby.", 1],
+    ["Alerts", "Totems, deaths, bosses, low health, TNT, players nearby and who comes online.", 1],
     ["Durability", "Armor and tools with bars and numbers."],
     ["Scoreboard", "Size, place and look, or hidden."],
     ["Tab List", "Ping as a number, sorting and more rows."],
-    ["Chat", "Time stamps, combined repeats, width and longer history."]]],
+    ["Chat", "Time stamps, player heads, copying, word filter and a highlight for your name."],
+    ["Kill Feed", "Who killed whom, with your own kills marked."],
+    ["Inventory", "Shows what you carry without opening it."]]],
   Configs: ["Keep several setups.", [
     ["Save and load", "Store all settings under a name and switch between them."],
     ["Manage", "Rename, overwrite or delete a config, or open the folder."],
