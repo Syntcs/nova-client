@@ -11,7 +11,6 @@
 const GITHUB_USER = "Syntcs";
 const GITHUB_REPO = "nova-client";
 const JAR_NAME    = "nova-visuals-mc26.3-1.0.0.jar";
-const LAUNCHER_NAME = "Nova-Launcher.exe";
 /* ============================================================ */
 </script>
 
@@ -134,16 +133,7 @@ details p{padding:0 4px 20px 22px;max-width:74ch}
 footer{padding:28px 0;background:var(--side);border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
 footer p+p{margin-top:6px}
 
-/* launcher */
-.launch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 64px;align-items:center}
-.launch ul{margin:4px 0 28px}
-.launch li{position:relative;padding:7px 0 7px 26px}
-.launch li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;background:var(--cyan);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.launch .small{margin-top:14px;font-size:15px;color:var(--dim)}
-.launch .frame img{width:100%}
-
 @media(max-width:900px){
-  .launch{grid-template-columns:minmax(0,1fr)}
   .looks{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
@@ -170,7 +160,6 @@ footer p+p{margin-top:6px}
     <a class="brand" href="#top"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q13.2 10.8 23 12 13.2 13.2 12 23 10.8 13.2 1 12 10.8 10.8 12 1Z"/></svg>nova</a>
     <ul>
       <li><a href="#features">Features</a></li>
-      <li><a href="#launcher">Launcher</a></li>
       <li><a href="#cosmetics">Cosmetics</a></li>
       <li><a href="#pictures">Pictures</a></li>
       <li><a href="#install">Install</a></li>
@@ -185,8 +174,8 @@ footer p+p{margin-top:6px}
     <h1>Nova</h1>
     <p class="sub">A client-side Fabric mod for Minecraft 26.3. One dark menu for ESP, HUD, camera tools, skyboxes and animated cosmetics.</p>
     <div class="cta">
-      <a class="btn" data-launcher href="#setup">Nova Launcher for Windows</a>
-      <a class="btn quiet" data-download href="#setup">Mod only (.jar)</a>
+      <a class="btn" data-download href="#setup">Download for 26.3</a>
+      <a class="btn quiet" href="#install">How to install</a>
     </div>
     <p class="todo" id="setup" role="status" hidden>The download is not set up yet. Owner of this page: enter your GitHub name and repository at the very top of <code>index.html</code>.</p>
     <noscript><p class="todo">The download link needs JavaScript.</p></noscript>
@@ -209,26 +198,7 @@ footer p+p{margin-top:6px}
   </div>
 </section>
 
-<section class="night" id="launcher">
-  <div class="wrap launch">
-    <div>
-      <h2>Nova Launcher</h2>
-      <p class="lead" style="margin-bottom:12px">The easiest way to play. One file for Windows, nothing to set up by hand.</p>
-      <ul>
-        <li>Sign in with the Microsoft account that owns Minecraft.</li>
-        <li>One click installs Minecraft 26.3, Java 25, Fabric Loader, Fabric API and Nova.</li>
-        <li>Before every start it looks for a new build of Nova and updates it.</li>
-        <li>Your figure on the start page wears the cosmetics you picked in Nova.</li>
-        <li>Also there: other Minecraft versions, mods and modpacks from Modrinth, and your screenshots.</li>
-      </ul>
-      <a class="btn" data-launcher href="#setup">Download Nova Launcher</a>
-      <p class="small">Windows 10 and 11, 64-bit. The file is not signed, so Windows may warn you the first time: choose More info, then Run anyway.</p>
-    </div>
-    <figure class="frame"><img src="images/launcher.jpg" width="860" height="720" loading="lazy" alt="Nova Launcher: the Nova page with the Play button, the installed versions of Nova, Fabric Loader and Fabric API, and a figure on the left"></figure>
-  </div>
-</section>
-
-<section id="cosmetics">
+<section class="night" id="cosmetics">
   <div class="wrap">
     <h2>Cosmetics</h2>
     <p class="lead">Pick them in a gallery with a live preview, mix them freely, and change the colors of head items, wings and auras. Only you can see them: other players see your normal skin.</p>
@@ -248,7 +218,7 @@ footer p+p{margin-top:6px}
   <div class="wrap">
     <div>
       <h2>Install</h2>
-      <p class="lead">For Minecraft Java Edition 26.3 only. With the <a href="#launcher">Nova Launcher</a> you can skip all of this. To install the mod by hand:</p>
+      <p class="lead">For Minecraft Java Edition 26.3 only. Other versions will not start with it.</p>
       <ol class="steps">
         <li><h3>Install Fabric Loader</h3><p>Get the installer from <a href="https://fabricmc.net/use/installer/">fabricmc.net</a> and choose Minecraft 26.3. The mod needs Fabric Loader 0.20.1 or newer.</p></li>
         <li><h3>Download Fabric API</h3><p>Take the file for 26.3 from <a href="https://modrinth.com/mod/fabric-api">Modrinth</a>.</p></li>
@@ -276,7 +246,7 @@ footer p+p{margin-top:6px}
 <section class="end">
   <div class="wrap">
     <h2>Nova 1.0.0</h2>
-    <p class="cta" style="margin-top:22px"><a class="btn" data-launcher href="#setup">Nova Launcher for Windows</a><a class="btn quiet" data-download href="#setup">Mod only (.jar)</a></p>
+    <p class="cta" style="margin-top:22px"><a class="btn" data-download href="#setup">Download for 26.3</a></p>
     <p class="note"><a data-repo href="#setup">View on GitHub</a></p>
   </div>
 </section>
@@ -300,7 +270,6 @@ const user = GITHUB_USER.trim(), repo = GITHUB_REPO.trim();
 const ready = user && repo && !user.startsWith("DEIN-") && !repo.startsWith("DEIN-");
 const base = `https://github.com/${encodeURIComponent(user)}/${encodeURIComponent(repo)}`;
 document.querySelectorAll("[data-jar]").forEach(e => e.textContent = JAR_NAME);
-document.querySelectorAll("[data-launcher]").forEach(a => { if (ready) a.href = `${base}/releases/latest/download/${encodeURIComponent(LAUNCHER_NAME)}`; });
 document.querySelectorAll("[data-download],[data-repo]").forEach(a => {
   if (ready) a.href = "repo" in a.dataset ? base : `${base}/releases/latest/download/${encodeURIComponent(JAR_NAME)}`;
 });
